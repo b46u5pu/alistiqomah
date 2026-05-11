@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Sekolah Modern</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      max-width:1300px;
+      margin:auto;
+    }
+
+    /* TOPBAR */
+    .topbar{
+      background:#082b66;
+      color:white;
+      padding:10px 0;
+      font-size:14px;
+    }
+
+    .topbar-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .social a{
+      color:white;
+      margin-left:15px;
+      transition:0.3s;
+    }
+
+    .social a:hover{
+      color:#ffcc00;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:white;
+      padding:18px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 15px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .logo img{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+    }
+
+    .logo h2{
+      font-size:26px;
+      color:#082b66;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+      align-items:center;
+    }
+
+    .menu a{
+      color:#333;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#0d6efd;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#0d6efd,#0044b5);
+      color:white;
+      padding:14px 26px;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(13,110,253,0.3);
+    }
+
+    /* HERO */
+    .hero{
+      padding:90px 0;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:linear-gradient(135deg,#0d6efd,#5ea8ff);
+      border-radius:50%;
+      top:-250px;
+      right:-250px;
+      opacity:0.1;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:62px;
+      line-height:1.2;
+      margin-bottom:25px;
+      color:#082b66;
+    }
+
+    .hero-text h1 span{
+      color:#0d6efd;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      color:#666;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn-secondary{
+      border:2px solid #0d6efd;
+      color:#0d6efd;
+      padding:14px 26px;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn-secondary:hover{
+      background:#0d6efd;
+      color:white;
+    }
+
+    .hero-image{
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .floating-card{
+      position:absolute;
+      bottom:30px;
+      left:-40px;
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      width:250px;
+    }
+
+    .floating-card h3{
+      color:#082b66;
+      margin-bottom:10px;
+    }
+
+    /* STATS */
+    .stats{
+      margin-top:-30px;
+      position:relative;
+      z-index:10;
+    }
+
+    .stats-wrapper{
+      background:#082b66;
+      padding:40px;
+      border-radius:30px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      color:white;
+      box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .stat-box{
+      text-align:center;
+    }
+
+    .stat-box h2{
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    /* FEATURES */
+    .features{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#082b66;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#666;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .feature-card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .feature-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 35px rgba(0,0,0,0.1);
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#0d6efd,#6eb4ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:white;
+      margin-bottom:25px;
+    }
+
+    .feature-card h3{
+      margin-bottom:15px;
+      color:#082b66;
+    }
+
+    .feature-card p{
+      color:#666;
+      line-height:1.7;
+    }
+
+    /* NEWS */
+    .news{
+      padding:100px 0;
+      background:white;
+    }
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .news-card{
+      background:#f8fbff;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .news-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .news-card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:25px;
+    }
+
+    .news-content span{
+      color:#0d6efd;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .news-content h3{
+      margin:15px 0;
+      color:#082b66;
+    }
+
+    .news-content p{
+      color:#666;
+      line-height:1.7;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#082b66;
+      color:white;
+      padding:70px 0 30px;
+      margin-top:50px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:40px;
+    }
+
+    .footer-box h3{
+      margin-bottom:20px;
+    }
+
+    .footer-box p,
+    .footer-box a{
+      color:#d9d9d9;
+      line-height:1.8;
+      display:block;
+      margin-bottom:10px;
+    }
+
+    .copyright{
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.2);
+      padding-top:25px;
+      color:#ccc;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:992px){
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:48px;
+      }
+
+      .stats-wrapper{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .menu{
+        display:none;
+      }
+
+      .floating-card{
+        position:relative;
+        left:0;
+        bottom:0;
+        margin-top:20px;
+        width:100%;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+      .stats-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn-primary,
+      .btn-secondary{
+        text-align:center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar-content">
+      <div>
+        Selamat Datang di Website Resmi SMA Negeri Modern
+      </div>
+
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container navbar">
+
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
+
+        <div>
+          <h2>SMA Negeri Modern</h2>
+          <small>Sekolah Unggul & Berprestasi</small>
+        </div>
+      </div>
+
+      <div class="menu">
+        <a href="#">Beranda</a>
+        <a href="#">Profil</a>
+        <a href="#">Akademik</a>
+        <a href="#">Kesiswaan</a>
+        <a href="#">Berita</a>
+        <a href="#">Kontak</a>
+      </div>
+
+      <a href="#" class="btn-primary">PPDB Online</a>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+
+        <h1>
+          Membentuk Generasi <span>Cerdas</span>, Kreatif dan Berprestasi
+        </h1>
+
+        <p>
+          Sekolah modern dengan fasilitas lengkap, guru profesional dan lingkungan belajar yang nyaman untuk mendukung masa depan siswa.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary">Lihat Profil</a>
+          <a href="#" class="btn-secondary">Program Unggulan</a>
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1400&auto=format&fit=crop" alt="Sekolah">
+
+        <div class="floating-card">
+          <h3>🎓 Sekolah Favorit</h3>
+          <p>
+            Terakreditasi A dengan berbagai prestasi akademik dan non akademik tingkat nasional.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container">
+
+      <div class="stats-wrapper">
+
+        <div class="stat-box">
+          <h2>1200+</h2>
+          <p>Siswa Aktif</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>75</h2>
+          <p>Guru Profesional</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>35+</h2>
+          <p>Ekstrakurikuler</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>250+</h2>
+          <p>Prestasi Sekolah</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Program & Fasilitas Unggulan</h2>
+        <p>
+          Kami menghadirkan sistem pendidikan modern untuk mendukung perkembangan akademik dan karakter siswa.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="icon">📘</div>
+          <h3>Kurikulum Modern</h3>
+          <p>
+            Menggunakan kurikulum terbaru yang adaptif terhadap perkembangan teknologi dan dunia kerja.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">💻</div>
+          <h3>Laboratorium Lengkap</h3>
+          <p>
+            Fasilitas laboratorium komputer, IPA dan multimedia yang mendukung pembelajaran interaktif.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🏆</div>
+          <h3>Prestasi Nasional</h3>
+          <p>
+            Banyak siswa meraih penghargaan akademik maupun olahraga tingkat regional dan nasional.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🎨</div>
+          <h3>Ekstrakurikuler</h3>
+          <p>
+            Berbagai kegiatan ekstrakurikuler untuk mengembangkan bakat dan minat siswa.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Berita & Kegiatan Sekolah</h2>
+        <p>
+          Informasi terbaru mengenai kegiatan, prestasi dan pengumuman sekolah.
+        </p>
+      </div>
+
+      <div class="news-grid">
+
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Berita">
+
+          <div class="news-content">
+            <span>15 Mei 2026</span>
+            <h3>Siswa Raih Juara Olimpiade Nasional</h3>
+            <p>
+              Tim olimpiade sekolah berhasil meraih medali emas dalam kompetisi sains tingkat nasional.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop" alt="Berita">
+
+          <div class="news-content">
+            <span>10 Mei 2026</span>
+            <h3>Pembukaan PPDB Tahun Ajaran Baru</h3>
+            <p>
+              Pendaftaran peserta didik baru kini dapat dilakukan secara online melalui website resmi sekolah.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?q=80&w=1200&auto=format&fit=crop" alt="Berita">
+
+          <div class="news-content">
+            <span>5 Mei 2026</span>
+            <h3>Seminar Teknologi untuk Pelajar</h3>
+            <p>
+              Seminar edukasi digital menghadirkan praktisi IT untuk meningkatkan wawasan teknologi siswa.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-box">
+          <h3>SMA Negeri Modern</h3>
+          <p>
+            Sekolah unggulan berbasis teknologi dan karakter untuk menciptakan generasi masa depan yang berprestasi.
+          </p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Menu</h3>
+          <a href="#">Beranda</a>
+          <a href="#">Profil</a>
+          <a href="#">Akademik</a>
+          <a href="#">Kontak</a>
+        </div>
+
+        <div class="footer-box">
+          <h3>Kontak</h3>
+          <p>Email: info@sekolah.sch.id</p>
+          <p>Telepon: 0812-3456-7890</p>
+          <p>Alamat: Cikampek, Jawa Barat</p>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 SMA Negeri Modern - All Rights Reserved
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
+```
+
+# Cara Menjalankan
+
+1. Buka folder:
+
+```text
+E:/XAMPP/htdocs/sekolah/
+```
+
+2. Buat file:
+
+```text
+index.html
+```
+
+3. Copy seluruh kode di atas
+
+4. Jalankan XAMPP (Apache)
+
+5. Buka browser:
+
+```text
+http://localhost/sekolah
+```
+
+---
+
+# Source Code Halaman Profil Sekolah Modern UI/UX
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Sekolah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:90%;
+      max-width:1250px;
+      margin:auto;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:#082b66;
+      padding:18px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      color:white;
+    }
+
+    .logo img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#ffcc00;
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      height:500px;
+      background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(8,43,102,0.75);
+    }
+
+    .hero-content{
+      position:relative;
+      color:white;
+      z-index:2;
+      max-width:750px;
+    }
+
+    .hero-content h1{
+      font-size:64px;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      line-height:1.8;
+      opacity:0.95;
+    }
+
+    /* ABOUT */
+    .about{
+      padding:100px 0;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .section-title{
+      margin-bottom:25px;
+    }
+
+    .section-title span{
+      color:#0d6efd;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    .section-title h2{
+      font-size:46px;
+      color:#082b66;
+      margin-top:10px;
+    }
+
+    .about-text p{
+      color:#666;
+      line-height:1.9;
+      margin-bottom:20px;
+      font-size:17px;
+    }
+
+    /* VISION */
+    .vision{
+      background:white;
+      padding:100px 0;
+    }
+
+    .vision-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px;
+    }
+
+    .vision-card{
+      background:#f7faff;
+      padding:40px;
+      border-radius:30px;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .vision-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 35px rgba(0,0,0,0.1);
+    }
+
+    .vision-icon{
+      width:80px;
+      height:80px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#0d6efd,#5fa8ff);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:35px;
+      margin-bottom:25px;
+    }
+
+    .vision-card h3{
+      color:#082b66;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .vision-card p,
+    .vision-card li{
+      color:#666;
+      line-height:1.8;
+    }
+
+    .vision-card ul{
+      padding-left:20px;
+    }
+
+    /* HEADMASTER */
+    .headmaster{
+      padding:100px 0;
+    }
+
+    .headmaster-box{
+      background:linear-gradient(135deg,#082b66,#0d6efd);
+      border-radius:35px;
+      padding:60px;
+      color:white;
+      display:grid;
+      grid-template-columns:350px 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .headmaster-box img{
+      width:100%;
+      border-radius:25px;
+      object-fit:cover;
+      box-shadow:0 20px 35px rgba(0,0,0,0.25);
+    }
+
+    .headmaster-content h2{
+      font-size:42px;
+      margin-bottom:25px;
+    }
+
+    .headmaster-content p{
+      line-height:1.9;
+      margin-bottom:20px;
+      opacity:0.95;
+    }
+
+    /* ACHIEVEMENT */
+    .achievement{
+      background:white;
+      padding:100px 0;
+    }
+
+    .achievement-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .achievement-card{
+      background:#f7faff;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .achievement-card:hover{
+      transform:translateY(-10px);
+      background:#0d6efd;
+      color:white;
+    }
+
+    .achievement-card h2{
+      font-size:50px;
+      margin-bottom:10px;
+      color:#0d6efd;
+    }
+
+    .achievement-card:hover h2{
+      color:white;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#082b66;
+      color:white;
+      padding:70px 0 30px;
+    }
+
+    .footer-content{
+      text-align:center;
+    }
+
+    .footer-content h2{
+      margin-bottom:15px;
+      font-size:32px;
+    }
+
+    .footer-content p{
+      color:#ddd;
+      margin-bottom:25px;
+    }
+
+    .copyright{
+      margin-top:40px;
+      border-top:1px solid rgba(255,255,255,0.2);
+      padding-top:20px;
+      color:#ccc;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:992px){
+
+      .about-grid,
+      .headmaster-box{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content h1{
+        font-size:48px;
+      }
+
+      .menu{
+        display:none;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero{
+        height:auto;
+        padding:100px 0;
+      }
+
+      .hero-content h1{
+        font-size:38px;
+      }
+
+      .section-title h2,
+      .headmaster-content h2{
+        font-size:32px;
+      }
+
+      .headmaster-box{
+        padding:30px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container navbar">
+
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+        <div>
+          <h2>SMA Negeri Modern</h2>
+          <small>Unggul & Berprestasi</small>
+        </div>
+      </div>
+
+      <div class="menu">
+        <a href="index.html">Beranda</a>
+        <a href="#">Profil</a>
+        <a href="#">Akademik</a>
+        <a href="#">Kesiswaan</a>
+        <a href="#">Kontak</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-content">
+        <h1>Profil SMA Negeri Modern</h1>
+
+        <p>
+          Sekolah modern berbasis teknologi, karakter dan prestasi untuk mencetak generasi unggul yang siap menghadapi masa depan.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="container about-grid">
+
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1400&auto=format&fit=crop">
+      </div>
+
+      <div class="about-text">
+
+        <div class="section-title">
+          <span>TENTANG SEKOLAH</span>
+          <h2>Sekolah Modern Dengan Pendidikan Berkualitas</h2>
+        </div>
+
+        <p>
+          SMA Negeri Modern merupakan sekolah unggulan yang berfokus pada pengembangan akademik, karakter dan keterampilan siswa.
+        </p>
+
+        <p>
+          Dengan fasilitas lengkap, guru profesional dan sistem pembelajaran modern, kami berkomitmen memberikan pengalaman belajar terbaik.
+        </p>
+
+        <p>
+          Sekolah kami aktif dalam berbagai kegiatan akademik maupun non akademik untuk mendukung pengembangan potensi siswa secara maksimal.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VISI MISI -->
+  <section class="vision">
+    <div class="container">
+
+      <div class="section-title" style="text-align:center;">
+        <span>VISI & MISI</span>
+        <h2>Landasan Pendidikan Kami</h2>
+      </div>
+
+      <div class="vision-grid">
+
+        <div class="vision-card">
+          <div class="vision-icon">👁️</div>
+          <h3>Visi</h3>
+
+          <p>
+            Menjadi sekolah unggul berbasis teknologi dan karakter yang menghasilkan lulusan berprestasi, kreatif dan berakhlak mulia.
+          </p>
+        </div>
+
+        <div class="vision-card">
+          <div class="vision-icon">🎯</div>
+          <h3>Misi</h3>
+
+          <ul>
+            <li>Meningkatkan kualitas pembelajaran modern.</li>
+            <li>Membentuk karakter siswa yang disiplin.</li>
+            <li>Mengembangkan potensi akademik dan non akademik.</li>
+            <li>Menciptakan lingkungan sekolah yang nyaman dan inovatif.</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KEPALA SEKOLAH -->
+  <section class="headmaster">
+    <div class="container">
+
+      <div class="headmaster-box">
+
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop">
+
+        <div class="headmaster-content">
+
+          <h2>Sambutan Kepala Sekolah</h2>
+
+          <p>
+            Selamat datang di website resmi SMA Negeri Modern. Kami berkomitmen memberikan pendidikan terbaik untuk menciptakan generasi cerdas, kreatif dan berkarakter.
+          </p>
+
+          <p>
+            Melalui inovasi pendidikan dan teknologi, kami terus meningkatkan kualitas pembelajaran agar siswa siap menghadapi tantangan global.
+          </p>
+
+          <p>
+            Terima kasih atas kepercayaan masyarakat kepada SMA Negeri Modern sebagai tempat pendidikan putra-putri terbaik bangsa.
+          </p>
+
+          <h3>- Drs. Ahmad Fauzi, M.Pd</h3>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRESTASI -->
+  <section class="achievement">
+    <div class="container">
+
+      <div class="section-title" style="text-align:center;">
+        <span>PRESTASI SEKOLAH</span>
+        <h2>Pencapaian Kami</h2>
+      </div>
+
+      <div class="achievement-grid">
+
+        <div class="achievement-card">
+          <h2>250+</h2>
+          <p>Prestasi Akademik</p>
+        </div>
+
+        <div class="achievement-card">
+          <h2>50+</h2>
+          <p>Kejuaraan Olahraga</p>
+        </div>
+
+        <div class="achievement-card">
+          <h2>100%</h2>
+          <p>Kelulusan Siswa</p>
+        </div>
+
+        <div class="achievement-card">
+          <h2>A</h2>
+          <p>Akreditasi Sekolah</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <h2>SMA Negeri Modern</h2>
+
+      <p>
+        Menciptakan generasi unggul, kreatif dan berkarakter.
+      </p>
+
+      <div class="copyright">
+        © 2026 SMA Negeri Modern - All Rights Reserved
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
